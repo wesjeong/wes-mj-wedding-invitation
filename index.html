@@ -137,7 +137,12 @@
   .transit span{color:var(--sub)}
 
   /* ── 마음 전하실 곳 ── */
-  #account{display:none;background:var(--white)}
+  #account{background:var(--white)}
+  .acc-note{font-size:11.5px;color:var(--sub);text-align:center;margin-top:18px;font-weight:300}
+  .acc .row .who-r{font-size:13.5px}
+  .acc .row .who-r em{font-style:normal;font-size:11px;color:var(--sub);margin-right:6px}
+  .acc .row small.todo{color:#b4aea6}
+  .acc .row button[disabled]{opacity:.3;cursor:default}
   .acc{margin-top:14px;background:var(--paper);border:1px solid var(--line)}
   .acc summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
   .acc summary::-webkit-details-marker{display:none}
@@ -263,7 +268,7 @@
     </div>
   </section>
 
-  <!-- 마음 전하실 곳: 스크립트의 ACCOUNTS에 계좌를 적으면 나타나요 -->
+  <!-- 마음 전하실 곳: 아래 스크립트의 ACCOUNTS에 은행·계좌번호를 채워 주세요 -->
   <section id="account" class="reveal">
     <p class="caps center">With Love</p>
     <p class="center" style="font-size:16px;margin:10px 0 6px">마음 전하실 곳</p>
@@ -286,7 +291,7 @@
   <a href="#date" onclick="nav(false)">신랑 신부 · 예식 일시<small>WEDDING DAY</small></a>
   <a href="#gallery" id="navGallery" onclick="nav(false)">갤러리<small>GALLERY</small></a>
   <a href="#location" onclick="nav(false)">오시는 길<small>LOCATION</small></a>
-  <a href="#account" id="navAccount" style="display:none" onclick="nav(false)">마음 전하실 곳<small>WITH LOVE</small></a>
+  <a href="#account" id="navAccount" onclick="nav(false)">마음 전하실 곳<small>WITH LOVE</small></a>
 </nav>
 
 <!-- 음악: music.mp3 를 올리면 오른쪽 아래에 ♪ 버튼이 생겨요 -->
@@ -303,12 +308,20 @@
 
 <script>
   /* ===== 여기만 고치면 돼요 =====
-     계좌를 넣으려면 아래처럼 적어 주세요. 비워 두면 '마음 전하실 곳'은 화면에 안 나와요.
-     예) { name:'신랑 정회서', bank:'○○은행', number:'000-0000-0000' }
+     bank(은행)와 number(계좌번호)를 채워 주세요. 계좌가 필요 없는 분은 그 줄을 지우면 돼요.
+     number가 비어 있는 줄은 '입력 예정'으로 보이고 복사 버튼이 꺼져 있어요.
   */
   const ACCOUNTS = {
-    groom: [ /* { name:'신랑 정회서', bank:'', number:'' }, */ ],
-    bride: [ /* { name:'신부 박미정', bank:'', number:'' }, */ ]
+    groom: [
+      { role:'신랑',      name:'정회서', bank:'', number:'' },
+      { role:'신랑 아버지', name:'정용기', bank:'', number:'' },
+      { role:'신랑 어머니', name:'구정희', bank:'', number:'' },
+    ],
+    bride: [
+      { role:'신부',      name:'박미정', bank:'', number:'' },
+      { role:'신부 아버지', name:'박종대', bank:'', number:'' },
+      { role:'신부 어머니', name:'안혜경', bank:'', number:'' },
+    ]
   };
   const MAX_PHOTOS = 30;   // photos/1.jpg ~ photos/30.jpg 까지 찾아봐요
   /* ============================ */
@@ -374,7 +387,7 @@
       im.src=src;
     }
     // 사진이 없을 때 보이는 빈 슬라이드
-    build(['','','','',''],true); load();
+    build(Array(MAX_PHOTOS).fill(''),true); load();
 
     const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'); let c=0;
     function open(n){c=n;lbImg.src=list[c];lb.classList.add('open');}
@@ -386,13 +399,14 @@
 
   // 마음 전하실 곳
   (function(){
-    const groups=[['신랑측',ACCOUNTS.groom],['신부측',ACCOUNTS.bride]].filter(g=>g[1].some(a=>a&&a.number));
-    if(!groups.length) return;
-    document.getElementById('account').style.display='block';
-    document.getElementById('navAccount').style.display='';
+    const groups=[['신랑측',ACCOUNTS.groom],['신부측',ACCOUNTS.bride]].filter(g=>g[1].length);
     document.getElementById('accList').innerHTML=groups.map(([title,arr])=>
       `<details class="acc"><summary>${title} 계좌번호</summary>${
-        arr.filter(a=>a&&a.number).map(a=>`<div class="row"><div>${a.name}<small>${a.bank} ${a.number}</small></div><button type="button" onclick="copyText('${a.bank} ${a.number}','계좌번호를 복사했어요')">복사</button></div>`).join('')
+        arr.map(a=>{
+          const ok=!!a.number;
+          const info=ok?`${a.bank} ${a.number}`:'계좌번호 입력 예정';
+          return `<div class="row"><div class="who-r"><em>${a.role}</em>${a.name}<small class="${ok?'':'todo'}">${info}</small></div><button type="button" ${ok?`onclick="copyText('${a.bank} ${a.number}','계좌번호를 복사했어요')"`:'disabled'}>복사</button></div>`;
+        }).join('')
       }</details>`).join('');
   })();
 
