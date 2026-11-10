@@ -92,18 +92,22 @@
   .dday b{font-family:'Jost',sans-serif;font-size:20px;font-weight:400;color:var(--wine);margin:0 3px}
 
   /* ── 갤러리 ── */
-  .ed-issue{font-family:'Cormorant Garamond',serif;font-size:14px;text-align:center;color:#3a3633}
-  .ed-lede{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.5;text-align:center;margin-top:16px;color:#3a3633}
-  .ed-sign{font-family:'Pinyon Script',cursive;font-size:30px;text-align:center;margin-top:52px}
-  .instax .shot.empty{display:flex;align-items:center;justify-content:center}
-  .instax .shot.empty i{font-style:normal;font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:.3em;color:#a19b94}
-  .more{display:block;margin:36px auto 0;padding:11px 28px;border:1px solid var(--ink);background:none;font:inherit;font-size:12.5px;cursor:pointer}
-  .photos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
-  .photos button{border:0;padding:0;background:none;cursor:pointer;text-align:left}
-  .photos button:nth-child(4n+1){transform:rotate(-1.1deg)}
-  .photos button:nth-child(4n+2){transform:rotate(.9deg) translateY(10px)}
-  .photos button:nth-child(4n+3){transform:rotate(.7deg)}
-  .photos button:nth-child(4n){transform:rotate(-.8deg) translateY(10px)}
+  /* 가로로 넘기는 사진 슬라이더 */
+  #gallery{padding-left:0;padding-right:0}
+  .slider{position:relative;margin-top:34px}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;padding:0 32px;scroll-padding:0 32px}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;background:#dcd9d3;position:relative;border:0;padding:0;cursor:zoom-in;overflow:hidden}
+  .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .slide.empty{cursor:default;display:flex;align-items:center;justify-content:center}
+  .slide.empty i{font-style:normal;font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.3em;color:#a19b94}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(248,247,244,.85);color:var(--ink);font-size:18px;line-height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .arrow.prev{left:40px}.arrow.next{right:40px}
+  .arrow[disabled]{opacity:0;pointer-events:none}
+  .counter{text-align:center;margin-top:18px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--sub)}
+  .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+  .dots span{width:5px;height:5px;border-radius:50%;background:#cbc6be}
+  .dots span.on{background:var(--ink)}
   .lightbox{position:fixed;inset:0;background:rgba(20,18,17,.94);display:none;align-items:center;justify-content:center;z-index:50}
   .lightbox.open{display:flex}
   .lightbox img{max-width:92vw;max-height:84vh;object-fit:contain}
@@ -221,14 +225,16 @@
     <p class="dday" id="dday"></p>
   </section>
 
-  <!-- 갤러리: photos/1.jpg, photos/2.jpg … 로 올리면 자동으로 채워져요 (사진이 없으면 빈 프레임이 보여요) -->
+  <!-- 갤러리: photos/1.jpg, photos/2.jpg … 로 올리면 자동으로 채워져요. 옆으로 넘겨 보고, 누르면 크게 보여요 -->
   <section id="gallery" class="reveal">
     <p class="caps center">Gallery</p>
-    <p class="ed-issue" style="margin-top:22px">La vie quotidienne des amoureux — issue #0220</p>
-    <p class="ed-lede">Snapshots of two best friends,<br>and the ordinary days that became our story.</p>
-    <div class="photos" id="photos"></div>
-    <button class="more" id="more" type="button" style="display:none">사진 더 보기</button>
-    <p class="ed-sign">H &amp; M archive</p>
+    <div class="slider">
+      <div class="track" id="track"></div>
+      <button class="arrow prev" id="gPrev" type="button" aria-label="이전 사진">‹</button>
+      <button class="arrow next" id="gNext" type="button" aria-label="다음 사진">›</button>
+    </div>
+    <p class="counter" id="counter"></p>
+    <div class="dots" id="dots"></div>
   </section>
 
   <!-- 오시는 길 -->
@@ -322,35 +328,49 @@
     else el.textContent='함께해 주셔서 감사합니다';
   })();
 
-  // 갤러리: photos/1.jpg 부터 차례로 불러와 인스탁스 프레임에 넣어요
+  // 갤러리: photos/1.jpg 부터 차례로 불러와 가로 슬라이더에 넣어요
   (function(){
-    const wrap=document.getElementById('photos'), more=document.getElementById('more');
-    const FIRST=6, list=[]; let i=1, shown=0;
-    function frame(inner){const b=document.createElement('button');b.type='button';b.innerHTML=`<div class="instax">${inner}</div>`;return b;}
-    function render(limit){
-      wrap.innerHTML=''; shown=Math.min(limit,list.length);
-      list.slice(0,shown).forEach((src,idx)=>{const b=frame(`<div class="shot"><img src="${src}" alt="" loading="lazy"></div>`);b.onclick=()=>open(idx);wrap.appendChild(b);});
-      more.style.display=list.length>shown?'block':'none';
+    const track=document.getElementById('track'), counter=document.getElementById('counter'), dots=document.getElementById('dots');
+    const prev=document.getElementById('gPrev'), next=document.getElementById('gNext');
+    const list=[]; let i=1, total=0;
+    function build(srcs,empty){
+      track.innerHTML=''; dots.innerHTML=''; total=srcs.length;
+      srcs.forEach((src,idx)=>{
+        const b=document.createElement('button'); b.type='button';
+        b.className='slide'+(empty?' empty':'');
+        b.innerHTML=empty?'<i>PHOTO</i>':`<img src="${src}" alt="" loading="${idx<2?'eager':'lazy'}">`;
+        if(!empty) b.onclick=()=>open(idx); else b.disabled=true;
+        track.appendChild(b); dots.appendChild(document.createElement('span'));
+      });
+      update();
     }
-    function placeholders(){
-      wrap.innerHTML='';
-      for(let k=0;k<FIRST;k++){const b=frame('<div class="shot empty"><i>PHOTO</i></div>');b.disabled=true;b.style.cursor='default';wrap.appendChild(b);}
+    function cur(){const w=track.clientWidth-54;return Math.round(track.scrollLeft/(w+10));}
+    function update(){
+      const c=Math.max(0,Math.min(total-1,cur()));
+      counter.textContent=`${c+1} / ${total}`;
+      [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===c));
+      prev.disabled=c<=0; next.disabled=c>=total-1;
+      dots.style.display=total>12?'none':'flex';
     }
-    function next(){
-      if(i>MAX_PHOTOS){render(FIRST);return;}
+    function go(n){const s=track.children[n]; if(s) track.scrollTo({left:s.offsetLeft-32,behavior:'smooth'});}
+    prev.onclick=()=>go(cur()-1); next.onclick=()=>go(cur()+1);
+    let t; track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(update,60);});
+    function load(){
+      if(i>MAX_PHOTOS){build(list,false);return;}
       const src=`photos/${i}.jpg`, im=new Image();
-      im.onload=()=>{list.push(src);i++;next();};
-      im.onerror=()=>{ if(list.length) render(FIRST); else placeholders(); };
+      im.onload=()=>{list.push(src);i++;load();};
+      im.onerror=()=>{ if(list.length) build(list,false); };
       im.src=src;
     }
-    more.onclick=()=>render(list.length);
-    const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'); let cur=0;
-    function open(n){cur=n;lbImg.src=list[cur];lb.classList.add('open');}
+    // 사진이 없을 때 보이는 빈 슬라이드
+    build(['','','','',''],true); load();
+
+    const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'); let c=0;
+    function open(n){c=n;lbImg.src=list[c];lb.classList.add('open');}
     lb.querySelector('.x').onclick=()=>lb.classList.remove('open');
-    lb.querySelector('.prev').onclick=e=>{e.stopPropagation();open((cur-1+list.length)%list.length);};
-    lb.querySelector('.next').onclick=e=>{e.stopPropagation();open((cur+1)%list.length);};
+    lb.querySelector('.prev').onclick=e=>{e.stopPropagation();open((c-1+list.length)%list.length);};
+    lb.querySelector('.next').onclick=e=>{e.stopPropagation();open((c+1)%list.length);};
     lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open');});
-    placeholders(); next();
   })();
 
   // 마음 전하실 곳
