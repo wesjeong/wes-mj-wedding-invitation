@@ -94,7 +94,12 @@
   /* ── 갤러리 ── */
   /* 가로로 넘기는 사진 슬라이더 */
   #gallery{padding-left:0;padding-right:0}
-  .slider{position:relative;margin-top:34px}
+  .thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 32px;margin-top:30px}
+  .thumbs::-webkit-scrollbar{display:none}
+  .thumbs button{flex:0 0 52px;height:52px;border:0;padding:0;background:#dcd9d3;cursor:pointer;opacity:.45;transition:opacity .2s;position:relative;overflow:hidden}
+  .thumbs button img{width:100%;height:100%;object-fit:cover}
+  .thumbs button.on{opacity:1;outline:1.5px solid var(--ink);outline-offset:-1.5px}
+  .slider{position:relative;margin-top:12px}
   .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;padding:0 32px;scroll-padding:0 32px}
   .track::-webkit-scrollbar{display:none}
   .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;background:#dcd9d3;position:relative;border:0;padding:0;cursor:zoom-in;overflow:hidden}
@@ -228,6 +233,7 @@
   <!-- 갤러리: photos/1.jpg, photos/2.jpg … 로 올리면 자동으로 채워져요. 옆으로 넘겨 보고, 누르면 크게 보여요 -->
   <section id="gallery" class="reveal">
     <p class="caps center">Gallery</p>
+    <div class="thumbs" id="thumbs"></div>
     <div class="slider">
       <div class="track" id="track"></div>
       <button class="arrow prev" id="gPrev" type="button" aria-label="이전 사진">‹</button>
@@ -330,17 +336,20 @@
 
   // 갤러리: photos/1.jpg 부터 차례로 불러와 가로 슬라이더에 넣어요
   (function(){
-    const track=document.getElementById('track'), counter=document.getElementById('counter'), dots=document.getElementById('dots');
+    const track=document.getElementById('track'), thumbs=document.getElementById('thumbs'), counter=document.getElementById('counter'), dots=document.getElementById('dots');
     const prev=document.getElementById('gPrev'), next=document.getElementById('gNext');
     const list=[]; let i=1, total=0;
     function build(srcs,empty){
-      track.innerHTML=''; dots.innerHTML=''; total=srcs.length;
+      track.innerHTML=''; dots.innerHTML=''; thumbs.innerHTML=''; total=srcs.length;
       srcs.forEach((src,idx)=>{
         const b=document.createElement('button'); b.type='button';
         b.className='slide'+(empty?' empty':'');
         b.innerHTML=empty?'<i>PHOTO</i>':`<img src="${src}" alt="" loading="${idx<2?'eager':'lazy'}">`;
         if(!empty) b.onclick=()=>open(idx); else b.disabled=true;
         track.appendChild(b); dots.appendChild(document.createElement('span'));
+        const t=document.createElement('button'); t.type='button'; t.setAttribute('aria-label',`${idx+1}번째 사진`);
+        if(!empty) t.innerHTML=`<img src="${src}" alt="" loading="lazy">`;
+        t.onclick=()=>go(idx); thumbs.appendChild(t);
       });
       update();
     }
@@ -349,8 +358,10 @@
       const c=Math.max(0,Math.min(total-1,cur()));
       counter.textContent=`${c+1} / ${total}`;
       [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===c));
+      [...thumbs.children].forEach((d,k)=>d.classList.toggle('on',k===c));
+      const th=thumbs.children[c]; if(th) thumbs.scrollTo({left:th.offsetLeft-thumbs.clientWidth/2+26,behavior:'smooth'});
       prev.disabled=c<=0; next.disabled=c>=total-1;
-      dots.style.display=total>12?'none':'flex';
+      dots.style.display='none';
     }
     function go(n){const s=track.children[n]; if(s) track.scrollTo({left:s.offsetLeft-32,behavior:'smooth'});}
     prev.onclick=()=>go(cur()-1); next.onclick=()=>go(cur()+1);
