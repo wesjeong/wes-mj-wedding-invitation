@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://wesjeong.github.io/wes-mj-wedding-invitation/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Nanum+Myeongjo&family=Noto+Sans+KR:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Jost:wght@300;400&family=Hahmlet:wght@200;300&family=WindSong&family=Noto+Sans+KR:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#eeece8;   /* 미색 종이 */
@@ -75,24 +75,21 @@
   .instax .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
   /* ── 신랑 신부 + 날짜 (어린 시절 사진 · 한 주 달력) ── */
-  .us{background:var(--white);text-align:center;padding:76px 26px 88px}
-  .us .head{font-family:'Pinyon Script',cursive;font-size:44px;color:var(--wine);letter-spacing:.06em;line-height:1}
-  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
-  .pair .instax:first-child{transform:rotate(-1.4deg)}
-  .pair > div:last-child .instax{transform:rotate(1.2deg)}
-  .pair .shot img{filter:grayscale(1) contrast(1.05)}
-  .pair .who{margin-top:24px;font-family:'Nanum Myeongjo',serif;font-size:24px;font-weight:400;letter-spacing:.14em}
-  .pair .who small{display:block;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:500;letter-spacing:.32em;color:var(--sub);margin-top:4px}
-  .week{display:grid;grid-template-columns:repeat(7,1fr);margin:56px -6px 0;font-weight:300}
-  .week .dow{font-size:15px;color:#3b3734;padding-bottom:18px}
-  .week .d{font-size:21px;height:52px;line-height:52px;position:relative;color:#3b3734}
-  .week .on{color:#fff;font-weight:400;z-index:0}
-  .week .on::before{content:"";position:absolute;left:50%;top:50%;width:62px;height:58px;transform:translate(-50%,-50%);z-index:-1;
+  .us{background:#fff;text-align:center;padding:72px 22px 88px}
+  .us .head{font-family:'WindSong',cursive;font-size:50px;color:var(--wine);line-height:1.3;letter-spacing:.12em}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
+  .pair .sq{position:relative;aspect-ratio:1/1;background:#e4e2de;overflow:hidden}
+  .pair .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  .pair .who{margin-top:34px;font-family:'Hahmlet',serif;font-size:36px;font-weight:200;letter-spacing:.14em;color:#141212;line-height:1.2}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);margin:64px -4px 0;font-family:'Jost','Noto Sans KR',sans-serif;font-weight:300;color:#2a2725}
+  .week .dow{font-size:17px;padding-bottom:20px}
+  .week .d{font-size:23px;height:56px;line-height:56px;position:relative}
+  .week .on{color:#fff;z-index:0}
+  .week .on::before{content:"";position:absolute;left:50%;top:50%;width:68px;height:62px;transform:translate(-50%,-50%);z-index:-1;
     background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 58'%3E%3Cpath fill='%23861c2c' d='M32 57C14 43 2 33 2 18.5 2 8.8 9.6 1.5 18.8 1.5c5.9 0 10.4 2.9 13.2 7.4C34.8 4.4 39.3 1.5 45.2 1.5 54.4 1.5 62 8.8 62 18.5 62 33 50 43 32 57z'/%3E%3C/svg%3E")}
-  .us .when{margin-top:40px;font-size:15px;line-height:2;color:#2e2a28;font-weight:300}
-  .us .when b{font-weight:400}
+  .us .when{margin-top:44px;font-family:'Jost','Noto Sans KR',sans-serif;font-size:15.5px;line-height:1.9;color:#2a2725;font-weight:300}
   .dday{margin-top:18px;font-size:13px;color:var(--sub);font-weight:300}
-  .dday b{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--wine);margin:0 3px}
+  .dday b{font-family:'Jost',sans-serif;font-size:20px;font-weight:400;color:var(--wine);margin:0 3px}
 
   /* ── 갤러리 ── */
   #gallery{display:none}
@@ -193,13 +190,13 @@
     <div class="pair">
       <div>
         <!-- groom.jpg 를 올리면 들어가요 (어릴 때 사진 추천) -->
-        <div class="instax"><div class="shot"><span>H</span><img src="groom.jpg" alt="" onerror="this.remove()"></div></div>
-        <p class="who">회서<small>HOE SUH</small></p>
+        <div class="sq"><img src="groom.jpg" alt="" onerror="this.remove()"></div>
+        <p class="who">회서</p>
       </div>
       <div>
         <!-- bride.jpg 를 올리면 들어가요 -->
-        <div class="instax"><div class="shot"><span>M</span><img src="bride.jpg" alt="" onerror="this.remove()"></div></div>
-        <p class="who">미정<small>MI JUNG</small></p>
+        <div class="sq"><img src="bride.jpg" alt="" onerror="this.remove()"></div>
+        <p class="who">미정</p>
       </div>
     </div>
     <div class="week" id="week"></div>
