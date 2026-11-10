@@ -283,6 +283,23 @@
   #account .acc .row .who-r{font-weight:600}
   #account .acc .row .who-r em{font-weight:400}
   #account .acc .row button{border-color:var(--wine);color:var(--wine);font-weight:500}
+  /* 상단 음악 미니 캡슐 */
+  .music{display:none!important}
+  .topbar{top:46px}
+  .cap{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:10px;
+    height:34px;padding:0 6px;border:0;border-radius:20px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 4px 14px rgba(0,0,0,.08);font-family:'Libre Caslon Text',serif;color:#1b1b1b;overflow:hidden;cursor:pointer;--p:0%}
+  .cap .art{width:24px;height:24px;border-radius:50%;background:center/cover url(cover.jpg);animation:spin 8s linear infinite;animation-play-state:paused;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cap .tt{width:150px;overflow:hidden;white-space:nowrap;font-size:11.5px;font-style:italic;text-align:left}
+  .cap .tt span{display:inline-block;animation:mq 12s linear infinite;animation-play-state:paused}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .cap .pp{width:24px;height:24px;border-radius:50%;background:#861c2c;color:#fff;padding:7px;box-sizing:border-box;flex:none}
+  .cap .pp svg{display:block;width:100%;height:100%}
+  .cap .pp .i-pause{display:none}
+  .cap.playing .pp .i-play{display:none}.cap.playing .pp .i-pause{display:block}
+  .cap.playing .art,.cap.playing .tt span{animation-play-state:running}
+  .cap::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1.5px;background:linear-gradient(90deg,#861c2c var(--p),transparent var(--p))}
 </style>
 </head>
 <body>
@@ -413,8 +430,12 @@
   <a href="#account" id="navAccount" onclick="nav(false)">마음 전하실 곳<small>WITH LOVE</small></a>
 </nav>
 
-<!-- 음악: music.mp3 를 올리면 오른쪽 아래에 ♪ 버튼이 생겨요 -->
-<button class="music" id="musicBtn" type="button" aria-label="배경음악">♪</button>
+<!-- 음악: music.mp3 를 올리면 위쪽 캡슐을 눌러 재생돼요. 곡 제목은 아래 스크립트의 SONG 에서 바꿔요 -->
+<button class="cap" id="musicCap" type="button" aria-label="배경음악 재생">
+  <span class="art"></span>
+  <span class="tt"><span id="capText"></span></span>
+  <span class="pp"><svg class="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 4.8v14.4L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.2v16H6zM13.8 4H18v16h-4.2z"/></svg></span>
+</button>
 <audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
 
 <div class="lightbox" id="lb">
@@ -580,11 +601,19 @@
   }
   function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600);}
 
-  // 음악
+  // 음악 (곡 제목·가수만 바꾸면 돼요)
+  const SONG = { title: 'Song Title', artist: 'Artist' };
   (function(){
-    const a=document.getElementById('bgm'),b=document.getElementById('musicBtn');
-    a.addEventListener('loadedmetadata',()=>b.style.display='block');
-    b.onclick=()=>{ if(a.paused){a.play();b.classList.add('playing');}else{a.pause();b.classList.remove('playing');} };
+    const a=document.getElementById('bgm'),c=document.getElementById('musicCap');
+    const line=SONG.title+' · '+SONG.artist+'\u00a0\u00a0\u00a0♪\u00a0\u00a0\u00a0';
+    document.getElementById('capText').textContent=line+line;
+    let missing=false; a.addEventListener('error',()=>missing=true);
+    c.onclick=()=>{
+      if(missing){toast('음악은 준비 중이에요');return;}
+      if(a.paused){a.play().then(()=>c.classList.add('playing')).catch(()=>toast('음악은 준비 중이에요'));}
+      else{a.pause();c.classList.remove('playing');}
+    };
+    a.addEventListener('timeupdate',()=>{ if(a.duration) c.style.setProperty('--p',(a.currentTime/a.duration*100).toFixed(1)+'%'); });
   })();
 
   // 스크롤 등장 효과
