@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://wesjeong.github.io/wes-mj-wedding-invitation/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Jost:wght@300;400&family=Hahmlet:wght@200;300&family=WindSong&family=Noto+Sans+KR:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Jost:wght@300;400&family=Gilda+Display&family=Noto+Sans+KR:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#eeece8;   /* 미색 종이 */
@@ -76,11 +76,11 @@
 
   /* ── 신랑 신부 + 날짜 (어린 시절 사진 · 한 주 달력) ── */
   .us{background:#fff;text-align:center;padding:72px 22px 88px}
-  .us .head{font-family:'WindSong',cursive;font-size:50px;color:var(--wine);line-height:1.3;letter-spacing:.12em}
+  .us .head{display:block;width:62%;margin:0 auto;color:var(--wine)}
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
   .pair .sq{position:relative;aspect-ratio:1/1;background:#e4e2de;overflow:hidden}
   .pair .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-  .pair .who{margin-top:34px;font-family:'Hahmlet',serif;font-size:36px;font-weight:200;letter-spacing:.14em;color:#141212;line-height:1.2}
+  .pair .who{margin-top:34px;font-family:'Gilda Display',serif;font-size:31px;font-weight:400;letter-spacing:.02em;color:#141212;line-height:1.2}
   .week{display:grid;grid-template-columns:repeat(7,1fr);margin:64px -4px 0;font-family:'Jost','Noto Sans KR',sans-serif;font-weight:300;color:#2a2725}
   .week .dow{font-size:17px;padding-bottom:20px}
   .week .d{font-size:23px;height:56px;line-height:56px;position:relative}
@@ -186,17 +186,29 @@
 
   <!-- 신랑 신부 + 날짜 -->
   <section class="us reveal" id="date">
-    <p class="head">wedding</p>
+    <svg class="head" role="img" aria-label="wedding" xmlns="http://www.w3.org/2000/svg" viewBox="0 6 272 74" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 46 C6 47 4 44 7 42 C9 41 11 46 12 49 C13 51 15 50 16 46 L17 43 C18 47 19 51 21 50 C23 49 24 46 24 42 C25 48 33 50 46 49"/>
+    <path d="M46 49 C52 48 56 45 55 42 C54 39 49 40 48 44 C47 49 51 51 56 51 C64 51 71 49 78 48"/>
+    <path d="M90 43 C88 39 80 40 80 46 C80 51 88 51 90 46"/>
+    <path d="M90 46 C91 36 94 20 96 15 C97 11 94 9 92 12 C89 17 89 34 90 50 C95 51 104 49 112 48"/>
+    <path d="M124 43 C122 39 114 40 114 46 C114 51 122 51 124 46"/>
+    <path d="M124 46 C125 36 128 20 130 15 C131 11 128 9 126 12 C123 17 123 34 124 50 C129 51 137 49 144 48"/>
+    <path d="M144 48 C147 46 149 43 150 41 C150 45 150 49 152 50 C157 51 164 49 170 48"/>
+    <circle cx="150" cy="34" r="1.3" fill="currentColor" stroke="none"/>
+    <path d="M170 48 C172 46 173 43 174 41 C174 44 174 47 174 50 C176 45 178 41 182 41 C185 41 186 45 186 50 C192 51 199 49 205 48"/>
+    <path d="M216 43 C214 39 206 40 206 46 C206 51 214 51 216 46"/>
+    <path d="M217 41 C217 52 217 62 215 70 C213 77 206 77 206 71 C206 65 216 58 228 55 C240 52 252 52 262 50 C266 49 268 47 268 45"/>
+    </svg>
     <div class="pair">
       <div>
         <!-- groom.jpg 를 올리면 들어가요 (어릴 때 사진 추천) -->
         <div class="sq"><img src="groom.jpg" alt="" onerror="this.remove()"></div>
-        <p class="who">회서</p>
+        <p class="who">HOE SUH</p>
       </div>
       <div>
         <!-- bride.jpg 를 올리면 들어가요 -->
         <div class="sq"><img src="bride.jpg" alt="" onerror="this.remove()"></div>
-        <p class="who">미정</p>
+        <p class="who">MI JUNG</p>
       </div>
     </div>
     <div class="week" id="week"></div>
@@ -286,7 +298,7 @@
   // 한 주 달력: 2027년 2월 15일(월) ~ 21일(일), 20일(토)에 하트
   (function(){
     const w=document.getElementById('week');
-    const dows=['월','화','수','목','금','토','일'];
+    const dows=['MON','TUE','WED','THU','FRI','SAT','SUN'];
     let h=dows.map(d=>`<div class="dow">${d}</div>`).join('');
     for(let d=15;d<=21;d++) h+=`<div class="d${d===20?' on':''}">${d}</div>`;
     w.innerHTML=h;
