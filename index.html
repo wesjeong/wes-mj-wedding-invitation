@@ -268,6 +268,23 @@
   /* 표지 문구: 레퍼런스처럼 촘촘하게 */
   .ed-cover .ed-issue{font-size:8.5px;letter-spacing:0;line-height:1.2}
   .ed-cover .ed-lede{font-size:9px;line-height:1.22;letter-spacing:0;margin-top:14px}
+  /* 오시는 길 · 마음 전하실 곳: 버건디 포인트 + 글씨 두께 */
+  #location .caps,#account .caps{color:var(--wine);font-weight:600}
+  #location .caps::after,#account .caps::after{content:"";display:block;width:9px;height:8px;margin:10px auto 0;
+    background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 58'%3E%3Cpath fill='%23861c2c' d='M32 57C14 43 2 33 2 18.5 2 8.8 9.6 1.5 18.8 1.5c5.9 0 10.4 2.9 13.2 7.4C34.8 4.4 39.3 1.5 45.2 1.5 54.4 1.5 62 8.8 62 18.5 62 33 50 43 32 57z'/%3E%3C/svg%3E")}
+  #location .venue{font-weight:600;font-size:19px}
+  #location .addr a{color:var(--wine);text-decoration-color:rgba(134,28,44,.35)}
+  #location .btn{font-weight:500}
+  #location .btn.wide{background:var(--wine);border-color:var(--wine);color:#fff}
+  #location .transit b{color:var(--wine);font-weight:600}
+  #location .transit div{font-weight:400;color:#1b1b1b}
+  #account .center[style*="16px"]{font-weight:600;font-size:17px!important}
+  #account .acc summary{font-weight:600}
+  #account .acc summary::after{color:var(--wine)}
+  #account .acc[open] summary{border-left:2px solid var(--wine);padding-left:16px}
+  #account .acc .row .who-r{font-weight:600}
+  #account .acc .row .who-r em{font-weight:400}
+  #account .acc .row button{border-color:var(--wine);color:var(--wine);font-weight:500}
 </style>
 </head>
 <body>
