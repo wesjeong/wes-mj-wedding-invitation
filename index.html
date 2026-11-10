@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://wesjeong.github.io/wes-mj-wedding-invitation/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Jost:wght@300;400&family=Gilda+Display&family=Noto+Sans+KR:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#eeece8;   /* 미색 종이 */
@@ -33,9 +33,9 @@
   p{margin:0}
   img{display:block;max-width:100%}
 
-  .script{font-family:'Cutive Mono','Courier New',monospace;font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
-  .caps{font-family:'Cutive Mono','Courier New',monospace;font-size:12px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--sub)}
-  .serif{font-family:'Cutive Mono','Courier New',monospace}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400;line-height:1.15}
+  .caps{font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--sub)}
+  .serif{font-family:'Cormorant Garamond',serif}
   .center{text-align:center}
 
   /* ── 상단 바 ── */
@@ -47,17 +47,17 @@
   .nav{position:fixed;inset:0;background:rgba(238,236,232,.97);z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px}
   .nav.open{display:flex}
   .nav a{color:var(--ink);text-decoration:none;font-size:15px;letter-spacing:.06em}
-  .nav a small{display:block;text-align:center;font-family:'Cutive Mono','Courier New',monospace;font-size:9.5px;letter-spacing:.3em;color:var(--sub)}
+  .nav a small{display:block;text-align:center;font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.3em;color:var(--sub)}
   .nav .close{position:absolute;top:16px;right:22px;border:0;background:none;font-size:30px;font-weight:300;cursor:pointer;color:var(--ink)}
 
   /* ── 표지 ── */
   .cover{padding:150px 32px 84px;min-height:100svh;display:flex;flex-direction:column}
   .booth{width:62%;margin:0 auto;aspect-ratio:1/1;border:2.5px solid #111;background:#2b2a29;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.05)}
-  .booth span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cutive Mono','Courier New',monospace;font-size:20px;letter-spacing:.1em;color:#8f8a84}
+  .booth span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Pinyon Script',cursive;font-size:34px;color:#8f8a84}
   .booth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
   .cover-text{margin-top:auto;padding-top:96px}
   .cover-text .names{font-size:46px;margin:6px 0 18px;letter-spacing:-.005em}
-  .cover-text .names i{font-style:normal;color:var(--sub);margin:0 2px}
+  .cover-text .names i{font-family:'Cormorant Garamond',serif;font-style:normal;font-size:26px;color:var(--sub);margin:0 8px;vertical-align:6px}
   .cover-text .meta{font-size:13px;color:#4a4643;line-height:1.75;font-weight:300}
 
   /* ── 초대 (보라 블록) ── */
@@ -71,7 +71,7 @@
   /* ── 인스탁스 프레임 ── */
   .instax{background:#fbfbfa;padding:7% 7% 24%;box-shadow:0 2px 6px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.03);border-radius:2px}
   .instax .shot{position:relative;aspect-ratio:3/4;background:#dad7d1;overflow:hidden}
-  .instax .shot span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cutive Mono','Courier New',monospace;font-size:16px;color:#a19b94}
+  .instax .shot span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Pinyon Script',cursive;font-size:26px;color:#a19b94}
   .instax .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
   /* ── 신랑 신부 + 날짜 (어린 시절 사진 · 한 주 달력) ── */
@@ -80,16 +80,16 @@
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px}
   .pair .sq{position:relative;aspect-ratio:1/1;background:#e4e2de;overflow:hidden}
   .pair .sq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-  .pair .who{margin-top:26px;font-family:'Cutive Mono','Courier New',monospace;font-size:19px;font-weight:400;letter-spacing:.12em;color:#141212;line-height:1.3}
-  .week{display:grid;grid-template-columns:repeat(7,1fr);margin:64px -4px 0;font-family:'Cutive Mono','Courier New',monospace;font-weight:400;color:#2a2725}
+  .pair .who{margin-top:34px;font-family:'Gilda Display',serif;font-size:33px;font-weight:400;letter-spacing:0;transform:scaleX(.78);transform-origin:center;color:#141212;line-height:1.2}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);margin:64px -4px 0;font-family:'Jost','Noto Sans KR',sans-serif;font-weight:300;color:#2a2725}
   .week .dow{font-size:17px;padding-bottom:20px}
   .week .d{font-size:23px;height:56px;line-height:56px;position:relative}
   .week .on{color:#fff;z-index:0}
   .week .on::before{content:"";position:absolute;left:50%;top:50%;width:68px;height:62px;transform:translate(-50%,-50%);z-index:-1;
     background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 58'%3E%3Cpath fill='%23861c2c' d='M32 57C14 43 2 33 2 18.5 2 8.8 9.6 1.5 18.8 1.5c5.9 0 10.4 2.9 13.2 7.4C34.8 4.4 39.3 1.5 45.2 1.5 54.4 1.5 62 8.8 62 18.5 62 33 50 43 32 57z'/%3E%3C/svg%3E")}
-  .us .when{margin-top:44px;font-size:14.5px;line-height:1.95;color:#2a2725;font-weight:400;letter-spacing:.03em}
+  .us .when{margin-top:44px;font-family:'Jost','Noto Sans KR',sans-serif;font-size:15.5px;line-height:1.9;color:#2a2725;font-weight:300}
   .dday{margin-top:18px;font-size:13px;color:var(--sub);font-weight:300}
-  .dday b{font-family:'Cutive Mono','Courier New',monospace;font-size:20px;font-weight:400;color:var(--wine);margin:0 3px}
+  .dday b{font-family:'Jost',sans-serif;font-size:20px;font-weight:400;color:var(--wine);margin:0 3px}
 
   /* ── 갤러리 ── */
   /* 가로로 넘기는 사진 슬라이더 */
@@ -105,11 +105,11 @@
   .slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;background:#dcd9d3;position:relative;border:0;padding:0;cursor:zoom-in;overflow:hidden}
   .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .slide.empty{cursor:default;display:flex;align-items:center;justify-content:center}
-  .slide.empty i{font-style:normal;font-family:'Cutive Mono','Courier New',monospace;font-size:9.5px;letter-spacing:.3em;color:#a19b94}
+  .slide.empty i{font-style:normal;font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.3em;color:#a19b94}
   .arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(248,247,244,.85);color:var(--ink);font-size:18px;line-height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .arrow.prev{left:40px}.arrow.next{right:40px}
   .arrow[disabled]{opacity:0;pointer-events:none}
-  .counter{text-align:center;margin-top:18px;font-family:'Cutive Mono','Courier New',monospace;font-size:12px;letter-spacing:.2em;color:var(--sub)}
+  .counter{text-align:center;margin-top:18px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.2em;color:var(--sub)}
   .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
   .dots span{width:5px;height:5px;border-radius:50%;background:#cbc6be}
   .dots span.on{background:var(--ink)}
@@ -133,7 +133,7 @@
   .transit{margin-top:36px;font-size:13px;line-height:1.75;font-weight:300}
   .transit div{padding:16px 0;border-top:1px solid var(--line)}
   .transit div:last-child{border-bottom:1px solid var(--line)}
-  .transit b{display:block;font-family:'Cutive Mono','Courier New',monospace;font-weight:400;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--plum);margin-bottom:4px}
+  .transit b{display:block;font-family:'Montserrat',sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--plum);margin-bottom:4px}
   .transit span{color:var(--sub)}
 
   /* ── 마음 전하실 곳 ── */
@@ -146,7 +146,7 @@
   .acc{margin-top:14px;background:var(--paper);border:1px solid var(--line)}
   .acc summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
   .acc summary::-webkit-details-marker{display:none}
-  .acc summary::after{content:"+";font-family:'Cutive Mono','Courier New',monospace;font-size:22px;color:var(--sub);line-height:1}
+  .acc summary::after{content:"+";font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--sub);line-height:1}
   .acc[open] summary::after{content:"−"}
   .acc .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
   .acc .row small{display:block;color:var(--sub);font-size:12px;font-weight:300}
@@ -156,7 +156,7 @@
   .closing{background:var(--plum);color:var(--plum-ink);text-align:center;padding:92px 32px 100px}
   .closing .script{font-size:40px;color:#fff}
   .closing p.msg{margin-top:20px;font-size:13.5px;font-weight:300;line-height:2;color:#d8cdd9}
-  .closing .foot{margin-top:56px;font-family:'Cutive Mono','Courier New',monospace;font-size:11px;letter-spacing:.3em;color:#a893ab}
+  .closing .foot{margin-top:56px;font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.3em;color:#a893ab}
 
   /* 음악 · 토스트 */
   .music{position:fixed;right:16px;bottom:18px;z-index:20;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:rgba(248,247,244,.92);font-size:15px;cursor:pointer;display:none}
@@ -169,7 +169,7 @@
   .sheet .panel{width:100%;max-width:440px;background:var(--white);padding:26px 24px 34px;max-height:85vh;overflow:auto}
   .sheet .panel h3{margin:0 0 6px;font-weight:500;font-size:16px;text-align:center}
   .sheet .grp{margin-top:20px}
-  .sheet .grp p.t{font-family:'Cutive Mono','Courier New',monospace;font-size:11px;letter-spacing:.28em;color:var(--plum);margin-bottom:6px}
+  .sheet .grp p.t{font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.28em;color:var(--plum);margin-bottom:6px}
   .crow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
   .crow em{font-style:normal;font-size:11.5px;color:var(--sub);margin-right:6px}
   .crow .acts{display:flex;gap:6px}
@@ -184,22 +184,6 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-  /* 종이 청첩장 글씨체 느낌: 영문은 타자기체, 한글은 깔끔한 고딕 */
-  body{letter-spacing:.02em}
-  .topbar .script{font-size:11px;letter-spacing:.16em}
-  .cover-text .names{font-size:27px;margin:10px 0 16px;letter-spacing:.06em;line-height:1.35}
-  .cover-text .meta{font-weight:400;letter-spacing:.03em}
-  .invite .script{font-size:21px;letter-spacing:.14em;line-height:1.7}
-  .invite .greet{font-weight:400;letter-spacing:.03em}
-  .invite .parents b{font-weight:700}
-  .closing .script{font-size:24px;letter-spacing:.2em}
-  .closing p.msg{font-weight:400}
-  .week .dow{font-size:13px;letter-spacing:.06em}
-  .week .d{font-size:21px}
-  .venue{letter-spacing:.06em}
-  .transit{font-weight:400}
-  .ink-btn,.line-btn,.btn{letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -208,7 +192,7 @@
   <!-- 표지 -->
   <section class="cover" id="top">
     <div class="topbar">
-      <span class="script">The Wedding of H &amp; M</span>
+      <span class="script">Wedding of Hoesuh &amp; Mijung</span>
       <button class="menu-btn" type="button" aria-label="메뉴" onclick="nav(true)"><span></span><span></span><span></span></button>
     </div>
     <div class="booth">
@@ -218,7 +202,7 @@
     </div>
     <div class="cover-text">
       <p class="caps">Wedding Day.</p>
-      <p class="script names">Hoe Suh <i>&amp;</i> Mi Jung</p>
+      <p class="script names">hoesuh<i>&amp;</i>mijung</p>
       <p class="meta">2027.02.20 오후 6시 30분<br>메종 드 아나하</p>
     </div>
   </section>
