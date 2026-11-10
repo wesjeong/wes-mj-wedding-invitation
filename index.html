@@ -161,6 +161,23 @@
   /* 음악 · 토스트 */
   .music{position:fixed;right:16px;bottom:18px;z-index:20;width:40px;height:40px;border-radius:50%;border:1px solid var(--ink);background:rgba(248,247,244,.92);font-size:15px;cursor:pointer;display:none}
   .music.playing{background:var(--ink);color:#fff}
+  /* 연락하기 · 캘린더 · 링크 복사 */
+  .line-btn{display:inline-block;margin-top:36px;padding:10px 26px;border:1px solid rgba(255,255,255,.55);background:none;color:#fff;font:inherit;font-size:12.5px;letter-spacing:.06em;cursor:pointer}
+  .ink-btn{display:inline-block;margin-top:26px;padding:10px 24px;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:none}
+  .sheet{position:fixed;inset:0;background:rgba(20,18,17,.45);z-index:45;display:none;align-items:flex-end;justify-content:center}
+  .sheet.open{display:flex}
+  .sheet .panel{width:100%;max-width:440px;background:var(--white);padding:26px 24px 34px;max-height:85vh;overflow:auto}
+  .sheet .panel h3{margin:0 0 6px;font-weight:500;font-size:16px;text-align:center}
+  .sheet .grp{margin-top:20px}
+  .sheet .grp p.t{font-family:'Montserrat',sans-serif;font-size:9.5px;letter-spacing:.28em;color:var(--plum);margin-bottom:6px}
+  .crow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+  .crow em{font-style:normal;font-size:11.5px;color:var(--sub);margin-right:6px}
+  .crow .acts{display:flex;gap:6px}
+  .crow .acts a{width:38px;height:34px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;font-size:12px}
+  .crow .acts a.off{opacity:.25;pointer-events:none}
+  .sheet .close-s{display:block;margin:22px auto 0;border:0;background:none;font:inherit;font-size:13px;color:var(--sub);cursor:pointer}
+  .closing .links{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .closing .links .line-btn{margin-top:0;min-width:190px}
   .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:8px 16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
   .toast.show{opacity:1}
 
@@ -201,6 +218,7 @@
       정용기 · 구정희<small>의 아들</small><b>회서</b><br>
       박종대 · 안혜경<small>의 딸</small><b>미정</b>
     </p>
+    <button class="line-btn" type="button" onclick="sheet(true)">연락하기</button>
   </section>
 
   <!-- 신랑 신부 + 날짜 -->
@@ -233,6 +251,7 @@
     <div class="week" id="week"></div>
     <p class="when">2027년 2월 20일 <b>토요일</b> 오후 6시 30분<br>메종 드 아나하</p>
     <p class="dday" id="dday"></p>
+    <button class="ink-btn" type="button" onclick="addCal()">캘린더에 저장</button>
   </section>
 
   <!-- 갤러리: photos/1.jpg, photos/2.jpg … 로 올리면 자동으로 채워져요. 옆으로 넘겨 보고, 누르면 크게 보여요 -->
@@ -280,6 +299,9 @@
   <section class="closing">
     <p class="script">thank you</p>
     <p class="msg">함께해 주시는 모든 분들께<br>진심으로 감사드립니다.</p>
+    <div class="links">
+      <button class="line-btn" type="button" onclick="copyText(SITE_URL,'청첩장 링크를 복사했어요')">청첩장 링크 복사</button>
+    </div>
     <p class="foot">HOE SUH &amp; MI JUNG · 2027.02.20</p>
   </section>
 
@@ -304,6 +326,13 @@
   <img alt="">
   <button class="nav-b next" type="button" aria-label="다음">›</button>
 </div>
+<div class="sheet" id="sheet" onclick="if(event.target===this)sheet(false)">
+  <div class="panel">
+    <h3>연락하기</h3>
+    <div id="contactList"></div>
+    <button class="close-s" type="button" onclick="sheet(false)">닫기</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -323,6 +352,20 @@
       { role:'신부 어머니', name:'안혜경', bank:'', number:'' },
     ]
   };
+  /* 연락처: phone에 번호를 넣으면 전화·문자 버튼이 켜져요 (예: '010-1234-5678') */
+  const CONTACTS = {
+    groom: [
+      { role:'신랑',      name:'정회서', phone:'' },
+      { role:'신랑 아버지', name:'정용기', phone:'' },
+      { role:'신랑 어머니', name:'구정희', phone:'' },
+    ],
+    bride: [
+      { role:'신부',      name:'박미정', phone:'' },
+      { role:'신부 아버지', name:'박종대', phone:'' },
+      { role:'신부 어머니', name:'안혜경', phone:'' },
+    ]
+  };
+  const SITE_URL = 'https://wesjeong.github.io/wes-mj-wedding-invitation/';
   const MAX_PHOTOS = 30;   // photos/1.jpg ~ photos/30.jpg 까지 찾아봐요
   /* ============================ */
 
@@ -409,6 +452,24 @@
         }).join('')
       }</details>`).join('');
   })();
+
+  // 연락하기
+  function sheet(open){document.getElementById('sheet').classList.toggle('open',open);}
+  (function(){
+    const g=[['신랑측',CONTACTS.groom],['신부측',CONTACTS.bride]];
+    document.getElementById('contactList').innerHTML=g.map(([t,arr])=>`<div class="grp"><p class="t">${t==='신랑측'?'GROOM':'BRIDE'}</p>${
+      arr.map(c=>{const n=(c.phone||'').replace(/[^0-9]/g,''),off=n?'':' off';
+        return `<div class="crow"><span><em>${c.role}</em>${c.name}</span><span class="acts"><a class="${off}" href="tel:${n}" aria-label="${c.name}에게 전화">전화</a><a class="${off}" href="sms:${n}" aria-label="${c.name}에게 문자">문자</a></span></div>`;}).join('')
+    }</div>`).join('');
+  })();
+
+  // 캘린더에 저장: 아이폰은 wedding.ics, 그 외는 구글 캘린더로 열어요
+  function addCal(){
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(ios){location.href='wedding.ics';return;}
+    const p=new URLSearchParams({action:'TEMPLATE',text:'회서 ♥ 미정 결혼식',dates:'20270220T093000Z/20270220T113000Z',location:'메종 드 아나하 (서울 강남구 언주로 517 신라스테이 역삼)',details:'모바일 청첩장: '+SITE_URL});
+    window.open('https://calendar.google.com/calendar/render?'+p.toString(),'_blank');
+  }
 
   // 복사
   function copyText(t,msg){
