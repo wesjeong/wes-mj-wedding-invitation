@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://wesjeong.github.io/wes-mj-wedding-invitation/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500&family=Jost:wght@300;400&family=Gilda+Display&family=Noto+Sans+KR:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Libre+Caslon+Text:ital@0;1&family=Mrs+Saint+Delafield&family=Montserrat:wght@400;500&family=Jost:wght@300;400&family=Gilda+Display&family=Noto+Sans+KR:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#eeece8;   /* 미색 종이 */
@@ -184,27 +184,81 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ===== 화이트 에디토리얼 무드 (보라·미색 바탕 제거) ===== */
+  :root{--paper:#ffffff;--white:#ffffff;--ink:#1b1b1b;--sub:#8b8b8b;--line:#e8e8e8;--plum:#1b1b1b;--plum-ink:#1b1b1b}
+  body{background:#efefef}
+  main{background:#fff;box-shadow:0 0 30px rgba(0,0,0,.06)}
+  section + section{border-top:0}
+  .caps{color:#9a9a9a}
+  .booth{border-width:2px}
+  .cover-text .meta{color:#555}
+  /* 초대: 보라 블록 → 흰 바탕 */
+  .invite{background:#fff;color:var(--ink);padding:40px 32px 96px}
+  .invite::before{content:"";display:block;width:1px;height:56px;background:#d6d6d6;margin:0 auto 56px}
+  .invite .script{color:var(--ink)}
+  .invite .greet{color:#3d3d3d;font-weight:300}
+  .invite .parents{color:#3d3d3d}
+  .invite .parents small{color:#a0a0a0}
+  .invite .parents b{color:var(--ink);font-weight:500}
+  .line-btn{color:var(--ink);border-color:var(--ink)}
+  .us{background:#fff}
+  /* 갤러리: 연회색 패널 + 인스탁스 프레임 + 에디토리얼 문구 */
+  #gallery{background:#f5f5f4;padding-top:90px;padding-bottom:80px}
+  .ed-issue{font-family:'Libre Caslon Text',serif;font-size:13px;text-align:center;color:#2a2a2a}
+  .ed-lede{font-family:'Libre Caslon Text',serif;font-size:14.5px;line-height:1.6;text-align:center;margin-top:20px;color:#2a2a2a}
+  .ed-sign{font-family:'Mrs Saint Delafield',cursive;font-size:34px;text-align:center;margin-top:44px;color:#1b1b1b}
+  .thumbs{margin-top:40px}
+  .thumbs button{background:#e9e9e7}
+  .slide{background:#fbfbfa;box-shadow:0 1px 4px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.03);aspect-ratio:4/5.6}
+  .slide img{inset:5.5% 5.5% 17% 5.5%;width:auto;height:auto;width:89%;height:77.5%}
+  .slide.empty{background:#fbfbfa}
+  .track{padding:8px 32px 10px}
+  .arrow{background:rgba(255,255,255,.92);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .counter{color:#9a9a9a}
+  /* 오시는 길 · 계좌 */
+  #location{background:#fff}
+  .transit b{color:#1b1b1b}
+  #account{background:#fff;border-top:1px solid var(--line)}
+  .acc{background:#fff}
+  /* 마무리: 보라 → 흰 바탕 */
+  .closing{background:#fff;color:var(--ink);border-top:1px solid var(--line)}
+  .closing .script{color:var(--ink)}
+  .closing p.msg{color:#555}
+  .closing .foot{color:#a0a0a0}
+  .sheet .grp p.t{color:#1b1b1b}
+  .dday b{color:var(--wine)}
+
+  /* 표지: 레퍼런스(NDL) 에디토리얼 */
+  .ed-cover{padding:110px 0 70px;min-height:auto;display:block;text-align:center}
+  .ed-cover .ed-issue{padding:0 28px}
+  .ed-cover .ed-lede{padding:0 30px;margin-top:22px;font-size:14.5px;line-height:1.62}
+  .ed-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px;padding:26px 20px;background:#f5f5f4}
+  .ed-pair .instax{padding:7% 7% 25%;background:#fbfbfa;box-shadow:0 1px 4px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.03)}
+  .ed-pair .shot{aspect-ratio:4/5;background:#e7e7e5}
+  .ed-cover .ed-sign{margin-top:48px}
+  .ed-meta{margin-top:30px;font-family:'Libre Caslon Text',serif;font-size:13px;letter-spacing:.16em;color:#2a2a2a;line-height:2}
+  .ed-meta span{font-family:'Noto Sans KR',sans-serif;letter-spacing:.04em;font-size:12px;color:#8b8b8b}
+  .invite::before{margin-top:0}
 </style>
 </head>
 <body>
 <main>
 
-  <!-- 표지 -->
-  <section class="cover" id="top">
+  <!-- 표지: 에디토리얼 문구 + 인스탁스 사진 두 장 (cover2.jpg 왼쪽, cover.jpg 오른쪽) -->
+  <section class="cover ed-cover" id="top">
     <div class="topbar">
       <span class="script">Wedding of Hoesuh &amp; Mijung</span>
       <button class="menu-btn" type="button" aria-label="메뉴" onclick="nav(true)"><span></span><span></span><span></span></button>
     </div>
-    <div class="booth">
-      <span>H &amp; M</span>
-      <!-- cover.jpg 를 올리면 이 자리에 흑백으로 들어가요 -->
-      <img src="cover.jpg" alt="" onerror="this.remove()">
+    <p class="ed-issue">La vie quotidienne des amoureux — issue #0220</p>
+    <p class="ed-lede">Two best friends who found love<br>in the most ordinary days.<br>On February 20, 2027,<br>we begin our life together in Seoul.</p>
+    <div class="ed-pair">
+      <div class="instax"><div class="shot"><img src="cover2.jpg" alt="" onerror="this.remove()"></div></div>
+      <div class="instax"><div class="shot"><img src="cover.jpg" alt="" onerror="this.remove()"></div></div>
     </div>
-    <div class="cover-text">
-      <p class="caps">Wedding Day.</p>
-      <p class="script names">hoesuh<i>&amp;</i>mijung</p>
-      <p class="meta">2027.02.20 오후 6시 30분<br>메종 드 아나하</p>
-    </div>
+    <p class="ed-sign">H &amp; M archive</p>
+    <p class="ed-meta">HOE SUH &amp; MI JUNG<br><span>2027.02.20 SAT 6:30 PM · 메종 드 아나하</span></p>
   </section>
 
   <!-- 초대 -->
