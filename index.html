@@ -313,6 +313,11 @@
   #gallery{background:#f5f5f4}
   .slide,.slide.empty{background:#fff}
   .map{border-color:#e6e6e4}
+  /* 스포티파이 플레이어 (캡슐을 누르면 아래로 펼쳐짐) */
+  .sp-panel{position:fixed;top:52px;left:50%;z-index:29;width:min(340px,calc(100vw - 32px));border-radius:14px;overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,.16);transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  .sp-panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .sp-panel iframe{display:block;border:0}
 </style>
 </head>
 <body>
@@ -449,7 +454,8 @@
   <span class="tt"><span id="capText"></span></span>
   <span class="pp"><svg class="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7.5 4.8v14.4L19 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.2v16H6zM13.8 4H18v16h-4.2z"/></svg></span>
 </button>
-<audio id="bgm" src="music.mp3" loop preload="metadata"></audio>
+<div class="sp-panel" id="spPanel" aria-hidden="true"><div id="spEmbed"></div></div>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
 
 <div class="lightbox" id="lb">
   <button class="x" type="button" aria-label="닫기">×</button>
@@ -615,19 +621,45 @@
   }
   function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600);}
 
-  // 음악 (곡 제목·가수만 바꾸면 돼요)
-  const SONG = { title: 'Song Title', artist: 'Artist' };
+  // 음악: 스포티파이 곡 (SPOTIFY 를 비우면 music.mp3 를 재생해요)
+  const SONG = { title: 'Film Love', artist: '그_냥' };
+  const SPOTIFY = 'spotify:track:1cXTdenfd8MRKw9Elge6ru';
   (function(){
-    const a=document.getElementById('bgm'),c=document.getElementById('musicCap');
+    const c=document.getElementById('musicCap'),panel=document.getElementById('spPanel');
     const line=SONG.title+' · '+SONG.artist+'\u00a0\u00a0\u00a0♪\u00a0\u00a0\u00a0';
     document.getElementById('capText').textContent=line+line;
+    const setPlaying=on=>c.classList.toggle('playing',on);
+    const setProgress=(pos,dur)=>{ if(dur) c.style.setProperty('--p',Math.min(100,pos/dur*100).toFixed(1)+'%'); };
+
+    if(SPOTIFY){
+      let ctrl=null,paused=true,wantPlay=false;
+      window.onSpotifyIframeApiReady=api=>{
+        api.createController(document.getElementById('spEmbed'),{uri:SPOTIFY,width:'100%',height:80},x=>{
+          ctrl=x;
+          ctrl.addListener('playback_update',e=>{ const d=e.data||{}; paused=!!d.isPaused; setPlaying(!paused); setProgress(d.position,d.duration); });
+          if(wantPlay) ctrl.play();
+        });
+      };
+      const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;
+      sc.onerror=()=>{c.onclick=()=>toast('음악을 불러오지 못했어요');};
+      document.body.appendChild(sc);
+      c.onclick=()=>{
+        const open=panel.classList.toggle('show');
+        panel.setAttribute('aria-hidden',open?'false':'true');
+        if(!ctrl){wantPlay=open;return;}
+        if(open && paused) ctrl.play();
+        else if(!open && !paused) ctrl.pause();
+      };
+      return;
+    }
+    const a=document.getElementById('bgm');
     let missing=false; a.addEventListener('error',()=>missing=true);
     c.onclick=()=>{
       if(missing){toast('음악은 준비 중이에요');return;}
-      if(a.paused){a.play().then(()=>c.classList.add('playing')).catch(()=>toast('음악은 준비 중이에요'));}
-      else{a.pause();c.classList.remove('playing');}
+      if(a.paused){a.play().then(()=>setPlaying(true)).catch(()=>toast('음악은 준비 중이에요'));}
+      else{a.pause();setPlaying(false);}
     };
-    a.addEventListener('timeupdate',()=>{ if(a.duration) c.style.setProperty('--p',(a.currentTime/a.duration*100).toFixed(1)+'%'); });
+    a.addEventListener('timeupdate',()=>setProgress(a.currentTime,a.duration));
   })();
 
   // 스크롤 등장 효과
