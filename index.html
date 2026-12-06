@@ -498,6 +498,7 @@
   };
   const SITE_URL = 'https://wesjeong.github.io/wes-mj-wedding-invitation/';
   const MAX_PHOTOS = 30;   // photos/1.jpg ~ photos/30.jpg 까지 찾아봐요
+  const PHOTO_V = '20261206b'; // 사진을 바꾸면 이 값도 바꿔야 휴대폰에 새 사진이 바로 떠요
   /* ============================ */
 
   function nav(open){document.getElementById('nav').classList.toggle('open',open);}
@@ -555,7 +556,7 @@
     let t; track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(update,60);});
     function load(){
       if(i>MAX_PHOTOS){build(list,false);return;}
-      const src=`photos/${i}.jpg`, im=new Image();
+      const src=`photos/${i}.jpg?v=${PHOTO_V}`, im=new Image();
       im.onload=()=>{list.push(src);i++;load();};
       im.onerror=()=>{ if(list.length) build(list,false); };
       im.src=src;
